@@ -1,0 +1,119 @@
+h1 {
+  text-align: center;
+  font-size: 31px;
+}
+
+#calculator {
+  height: 570px;
+  width: 450px;
+  border: 1px solid black;
+  margin: auto;
+  margin-top: 40px;
+  border-radius: 20px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  border: none;
+}
+#display {
+  border: 1px solid black;
+  width: 90%;
+  height: 15%;
+  margin: auto;
+  border-radius: 20px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  border: none;
+  font-size: 40px;
+  text-align: center;
+}
+
+#keyboard {
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 80px);
+  gap: 40px;
+  margin-top: 20px;
+}
+
+#keyboard > div {
+  border-radius: 50%;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+#keyboard > div:hover {
+  color: brown;
+  cursor: pointer;
+}
+
+.black{
+  background-color: black;
+  cursor: pointer;
+  color: aliceblue;
+}
+.red{
+  background-color: red;
+  cursor: pointer;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Apply to = key */
+#keyboard > div.black:nth-child(15):active {
+  animation: bounce 0.2s ease;
+}
+
+/* Wiggle animation */
+@keyframes wiggle {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(-5deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Apply to C key */
+#keyboard > .red:active {
+  animation: wiggle 0.3s ease;
+}
+
+
+/* Fade-in animation for calculator */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#calculator {
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Button click animation */
+#keyboard > div:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* Button glow on hover */
+#keyboard > div:hover {
+  color: brown;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.6);
+}
